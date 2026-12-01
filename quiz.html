@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <script>
+        $(function(){
+            let quetionsDatabase = [
+                {
+                    question: "in warhammer fantasy Khazalid is language used by",
+                    answers: ["Tomb kings","Dwarves","Lizardmen","Beastmen"],
+                    correctAnswerIndex: 1
+                },
+                {
+                    question: "Which race in warhammer fantasy destroyed whole world using the moon",
+                    answers: ["Undead","Trolls","Dark elves","Skaven"],
+                    correctAnswerIndex: 3
+                },
+                {
+                    question: "Which one of those characters is considered shaggoth dragon ogre",
+                    answers: ["Kholek Suneater","Throgg","Durthu","Tamurkhan"],
+                    correctAnswerIndex: 0 
+                },
+                {
+                    question: "Who is considered the worst slayer to ever exist",
+                    answers: ["Long Drong","Ungrim IronFist","Gotrek Gurnisson","Malakai Makaisson"],
+                    correctAnswerIndex: 2
+                },
+                {
+                    question: "Which Adeptus Astartes Chapter utilizes Adaptive Camouflage",
+                    answers: ["White Scars","The Alpha Legion","Raptors","Death Spectres"],
+                    correctAnswerIndex: 2
+                },
+                {
+                    question: "Which Tyranid can effectively become Invisible",
+                    answers: ["Termagant","Lictor","Barbgaunt","Zoanthrope"],
+                    correctAnswerIndex: 1
+                },
+                {
+                    question: "Who is the Ruler of the Southern Empire in Mount and Blade: Bannerlord",
+                    answers: ["Garios","Caladog","Derthert","Rhagaea"],
+                    correctAnswerIndex: 3
+                },
+                {
+                    question: "Which of the following is a “Psyker” Unit",
+                    answers: ["Neurothrope","Biovore","Von Ryan's Leaper","Trygon"],
+                    correctAnswerIndex: 0
+                },
+                {
+                    question: "Which character does Karl find the most badass in The walking dead series",
+                    answers: ["Hershel","Tyreese","Merle","The Governor"],
+                    correctAnswerIndex: 3
+                },
+                {
+                    question: "Who stole last protein bar from Morgan in The walking dead series",
+                    answers: ["Rick","Michonne","Carl","Daryl"],
+                    correctAnswerIndex: 1
+                },
+                {
+                    question: "Which of those characters from The walking dead tv series/comics we can see in the telltale game",
+                    answers: ["Rick","Carol","Glenn","Daryl"],
+                    correctAnswerIndex: 2
+                },
+                {
+                    question: "What song did creator of quiz listen to at 10:15 AM on november 24th",
+                    answers: ["Our Diabolikal Rapture","The Greatest Fest Undergound","Runaway","Trigger"],
+                    correctAnswerIndex: 0
+                },
+                {
+                    question: "When was this question added",
+                    answers: ["30.11.2026 19:47","27.11.2026 21:39","02.12.2026 00:03","01.12.2026 16:51"],
+                    correctAnswerIndex: 3
+                },
+                {
+                    question: "What is meaning of upright The Moon tarot card",
+                    answers: ["confusion, fear, misinterpretation","unconscious, illusions, intuition","tyranny, rigidity, coldness","unconscious, illusions, confusion"],
+                    correctAnswerIndex: 1
+                },
+                {
+                    question: "What is the question of index 0 about",
+                    answers: ["The Walking Dead","Other","Warhammer","Tarot"],
+                    correctAnswerIndex: 2
+                },
+                {
+                    question: "who created crime.net in payday game series",
+                    answers: ["Unspecified","Dentist","Bain","The Clowns"],
+                    correctAnswerIndex: 2
+                },
+                {
+                    question: "Who is the strongest character out of the given ones",
+                    answers: ["Uncle Joey","Adam Sandler","最弱的","Herschel"],
+                    correctAnswerIndex: 1
+                },
+                {
+                    question: "What is brand of headphones creator of quiz uses as of making this quiz",
+                    answers: ["Marshal","Valco","JBL","Steelseries"],
+                    correctAnswerIndex: 3
+                },
+                {
+                    question: "what is name of male V in cyberpunk 2077",
+                    answers: ["Valerie","Victor","Vladimir","Vincent"],
+                    correctAnswerIndex: 3
+                },
+                {
+                    question: "Which of those comedies Adam Sandler did not act in",
+                    answers: ["50 First Dates","Sandy Wexler","Idiocracy","The Longest Yard"],
+                    correctAnswerIndex: 2
+                },
+
+                
+            ]
+            
+            let random = Math.floor(Math.random() * quetionsDatabase.length);
+            $("#question").text(quetionsDatabase[random].question);
+            $("#answerA").text(quetionsDatabase[random].answers[0]);
+            $("#answerB").text(quetionsDatabase[random].answers[1]);
+            $("#answerC").text(quetionsDatabase[random].answers[2]);
+            $("#answerD").text(quetionsDatabase[random].answers[3]);
+  
+
+        
+        })
+    </script>
+</head>
+<body>
+    <h1 id="question"></h1>
+
+    <p id="answerA"></p>
+    <p id="answerB"></p>
+    <p id="answerC"></p>
+    <p id="answerD"></p>
+</body>
+</html>
