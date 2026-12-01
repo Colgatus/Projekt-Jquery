@@ -112,24 +112,95 @@
                 
             ]
             
-            let random = Math.floor(Math.random() * quetionsDatabase.length);
-            $("#question").text(quetionsDatabase[random].question);
-            $("#answerA").text(quetionsDatabase[random].answers[0]);
-            $("#answerB").text(quetionsDatabase[random].answers[1]);
-            $("#answerC").text(quetionsDatabase[random].answers[2]);
-            $("#answerD").text(quetionsDatabase[random].answers[3]);
-  
+            let randomQuestionIndexes = [];
+            let randomAnswersIndexes = [];
+            let turn = 0;
 
-        
+            function checkIfRandomQuestionsIndexesDuplicate(randomQuestion){
+                for(i = 0; i < randomQuestionIndexes.length; i++){
+                    while(randomQuestionIndexes[i] == randomQuestion){
+                        randomQuestion = Math.floor(Math.random() * quetionsDatabase.length);
+
+                        i = 0;
+                    }
+                }
+                 return randomQuestion;
+            }
+
+            function checkIfRandomAnswersIndexesDuplicate(randomAnswer){
+                for(j = 0; j < randomAnswersIndexes.length; j++){
+                    while(randomAnswersIndexes[j] == randomAnswer){
+                        randomAnswer = Math.floor(Math.random() * 4);
+
+                        j = 0;
+                    }
+                }
+                 return randomAnswer;
+            }
+
+            function selectRandomQuestionsIndexes(){
+                for(z = 0; z < 10; z++){
+                    let randomQuestion = Math.floor(Math.random() * quetionsDatabase.length);
+
+                    randomQuestion = checkIfRandomQuestionsIndexesDuplicate(randomQuestion);
+
+                    randomQuestionIndexes[z] = randomQuestion;
+                }
+            }
+
+            function shuffleAnswers(){
+                randomAnswersIndexes = [];
+
+                for(x = 0; x < 4; x++){
+                    let randomAnswer = Math.floor(Math.random() * 4);
+                    randomAnswer = checkIfRandomAnswersIndexesDuplicate(randomAnswer);
+                    randomAnswersIndexes[x] = randomAnswer;
+                }
+            }
+
+            selectRandomQuestionsIndexes();
+
+            if(turn == 0){
+                shuffleAnswers();
+
+                $("#question").text(quetionsDatabase[randomQuestionIndexes[turn]].question);
+                $("#answerA").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[0]]);
+                $("#answerB").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[1]]);
+                $("#answerC").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[2]]);
+                $("#answerD").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[3]]);
+                turn++;
+            }
+
+            $(".answer").click(function(){
+                if(turn != 10){
+                    shuffleAnswers();
+
+                    $("#question").text(quetionsDatabase[randomQuestionIndexes[turn]].question);
+                    $("#answerA").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[0]]);
+                    $("#answerB").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[1]]);
+                    $("#answerC").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[2]]);
+                    $("#answerD").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[3]]);
+                    turn++;
+                }else{
+                    $("#question").text("end");
+                    $("#answerA").text("");
+                    $("#answerB").text("");
+                    $("#answerC").text("");
+                    $("#answerD").text("");
+                }
+            });
+
+
+
         })
     </script>
 </head>
 <body>
     <h1 id="question"></h1>
 
-    <p id="answerA"></p>
-    <p id="answerB"></p>
-    <p id="answerC"></p>
-    <p id="answerD"></p>
+    <p id="answerA" class="answer"></p>
+    <p id="answerB" class="answer"></p>
+    <p id="answerC" class="answer"></p>
+    <p id="answerD" class="answer"></p>
 </body>
 </html>
