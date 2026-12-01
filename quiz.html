@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Quiz</title>
     <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
     <script>
@@ -158,9 +159,16 @@
                 }
             }
 
-            selectRandomQuestionsIndexes();
+            function showQuestion(){
+                if(turn == 10){
+                    $("#question").text("end");
+                    $("#answerA").text("");
+                    $("#answerB").text("");
+                    $("#answerC").text("");
+                    $("#answerD").text("");
+                    return;
+                }
 
-            if(turn == 0){
                 shuffleAnswers();
 
                 $("#question").text(quetionsDatabase[randomQuestionIndexes[turn]].question);
@@ -168,29 +176,28 @@
                 $("#answerB").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[1]]);
                 $("#answerC").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[2]]);
                 $("#answerD").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[3]]);
-                turn++;
+
+                answerTimer();
             }
 
-            $(".answer").click(function(){
-                if(turn != 10){
-                    shuffleAnswers();
+            function answerTimer(){
+                let timerBar = 60;
+                let time = 15;
 
-                    $("#question").text(quetionsDatabase[randomQuestionIndexes[turn]].question);
-                    $("#answerA").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[0]]);
-                    $("#answerB").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[1]]);
-                    $("#answerC").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[2]]);
-                    $("#answerD").text(quetionsDatabase[randomQuestionIndexes[turn]].answers[randomAnswersIndexes[3]]);
-                    turn++;
-                }else{
-                    $("#question").text("end");
-                    $("#answerA").text("");
-                    $("#answerB").text("");
-                    $("#answerC").text("");
-                    $("#answerD").text("");
-                }
-            });
+                setInterval(function(){
+                    time--;
+                    timerBar -= 4;
+                    $("#timerBar").css("width", timerBar + "%")
 
+                    if(time == 0){
+                        turn++;
+                        showQuestion();
+                    }
+                }, 1000)
+            }
 
+            selectRandomQuestionsIndexes();
+            showQuestion();
 
         })
     </script>
@@ -202,5 +209,6 @@
     <p id="answerB" class="answer"></p>
     <p id="answerC" class="answer"></p>
     <p id="answerD" class="answer"></p>
+    <div id="timerBar"></div>
 </body>
 </html>
