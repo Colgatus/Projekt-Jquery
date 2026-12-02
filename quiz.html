@@ -201,23 +201,51 @@
 
                     if(time == 0){
                         turn++;
+                        highlightAnswers();
+                        showAnswerResult();
                         goToNextQuestion();
                     }
                 }, 1000)
             }
 
+
+            function checkAnswer(clickedAnswer){
+                let answerId = ["answerA", "answerB", "answerC", "answerD"];
+                let indexOfClickedAnswer = answerId.indexOf(clickedAnswer);
+                let question = quetionsDatabase[randomQuestionIndexes[turn]];
+
+                if(randomAnswersIndexes[indexOfClickedAnswer] == question.correctAnswerIndex){
+                    points += 10 + time;
+                }
+            }
+
+            function highlightAnswers(){
+                let answerId = ["answerA", "answerB", "answerC", "answerD"];
+                let question = quetionsDatabase[randomQuestionIndexes[turn]];
+                let correctIndex = randomAnswersIndexes.indexOf(question.correctAnswerIndex);
+
+                $(".answer").css("background-color", "red");
+                $("#" + answerId[correctIndex]).css("background-color", "green");
+            }
+
+            function showAnswerResult(){
+                clearInterval(timer);
+
+                setTimeout(function(){
+
+                    $(".answer").css("background-color", "");
+                    goToNextQuestion();
+                }, 2000);
+            }
+
+
             $(".answer").click(function(){
                 let clickedAnswer = $(this).attr("id");
-                let indexOfRandomAnswer = ["answerA", "answerB", "answerC", "answerD"].indexOf(clickedAnswer);
 
-                if(randomAnswersIndexes[indexOfRandomAnswer] == quetionsDatabase[randomQuestionIndexes[turn]].correctAnswerIndex){
-                        points += 10 + time;
-                }
-
-
-                goToNextQuestion();
-                console.log(points)
-            })
+                checkAnswer(clickedAnswer);
+                highlightAnswers();
+                showAnswerResult();
+            });
 
             selectRandomQuestionsIndexes();
             showQuestion();
