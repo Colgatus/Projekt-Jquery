@@ -116,6 +116,9 @@
             let randomQuestionIndexes = [];
             let randomAnswersIndexes = [];
             let turn = 0;
+            let timer;
+            let points = 0;
+            let time = 15;
 
             function checkIfRandomQuestionsIndexesDuplicate(randomQuestion){
                 for(i = 0; i < randomQuestionIndexes.length; i++){
@@ -160,15 +163,6 @@
             }
 
             function showQuestion(){
-                if(turn == 10){
-                    $("#question").text("end");
-                    $("#answerA").text("");
-                    $("#answerB").text("");
-                    $("#answerC").text("");
-                    $("#answerD").text("");
-                    return;
-                }
-
                 shuffleAnswers();
 
                 $("#question").text(quetionsDatabase[randomQuestionIndexes[turn]].question);
@@ -180,25 +174,53 @@
                 answerTimer();
             }
 
+            function goToNextQuestion(){
+                clearInterval(timer);
+                turn++;
+
+                if(turn == 10){
+                    $("#question").text("end");
+                    $("#answerA").text("");
+                    $("#answerB").text("");
+                    $("#answerC").text("");
+                    $("#answerD").text("");
+                    return;
+                }
+
+                showQuestion();
+            }
+
             function answerTimer(){
                 let timerBar = 60;
-                let time = 15;
+                time = 15;
 
-                setInterval(function(){
+                timer = setInterval(function(){
                     time--;
                     timerBar -= 4;
                     $("#timerBar").css("width", timerBar + "%")
 
                     if(time == 0){
                         turn++;
-                        showQuestion();
+                        goToNextQuestion();
                     }
                 }, 1000)
             }
 
+            $(".answer").click(function(){
+                let clickedAnswer = $(this).attr("id");
+                let indexOfRandomAnswer = ["answerA", "answerB", "answerC", "answerD"].indexOf(clickedAnswer);
+
+                if(randomAnswersIndexes[indexOfRandomAnswer] == quetionsDatabase[randomQuestionIndexes[turn]].correctAnswerIndex){
+                        points += 10 + time;
+                }
+
+
+                goToNextQuestion();
+                console.log(points)
+            })
+
             selectRandomQuestionsIndexes();
             showQuestion();
-
         })
     </script>
 </head>
