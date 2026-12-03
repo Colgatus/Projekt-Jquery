@@ -119,6 +119,9 @@
             let timer;
             let points = 0;
             let time = 15;
+            let correctAnswersCounter = 0;
+            let listOfIncorrectAnsweredQuestion = [];
+            let nextIndexOfIncorrectAnswer = 0;
 
             function checkIfRandomQuestionsIndexesDuplicate(randomQuestion){
                 for(i = 0; i < randomQuestionIndexes.length; i++){
@@ -179,11 +182,19 @@
                 turn++;
 
                 if(turn == 10){
-                    $("#question").text("end");
-                    $("#answerA").text("");
+                    $("#question").text("Uzyskano: " + points + " punktów");
+                    $("#answerA").text("liczba poprawnych odpowiedzi: " + correctAnswersCounter + "/" + "10");
                     $("#answerB").text("");
                     $("#answerC").text("");
                     $("#answerD").text("");
+
+                    for(q = 0; q < listOfIncorrectAnsweredQuestion.length; q++){
+                        $("dl").append(
+                            '<dt>' + (q + 1) + ":" + listOfIncorrectAnsweredQuestion[q].indexOfIncorrectlyAnsweredQuestion + '</dt>'
+                            + '<dd>' + "-" + listOfIncorrectAnsweredQuestion[q].correctAnswerToQuestion + '</dd>'
+                        )
+                    }
+
                     return;
                 }
 
@@ -200,29 +211,40 @@
                     $("#timerBar").css("width", timerBar + "%")
 
                     if(time == 0){
-                        turn++;
+                        addTolistOfIncorrectlyAnsweredQuestions();
                         highlightAnswers();
                         showAnswerResult();
-                        goToNextQuestion();
                     }
                 }, 1000)
             }
+            
+            function addTolistOfIncorrectlyAnsweredQuestions(){
+                let questionPresentedToUser = quetionsDatabase[randomQuestionIndexes[turn]];
 
+                listOfIncorrectAnsweredQuestion[nextIndexOfIncorrectAnswer] = {
+                        indexOfIncorrectlyAnsweredQuestion: questionPresentedToUser.question,
+                        correctAnswerToQuestion: questionPresentedToUser.answers[questionPresentedToUser.correctAnswerIndex]
+                    }
+                    nextIndexOfIncorrectAnswer++;
+            }
 
             function checkAnswer(clickedAnswer){
                 let answerId = ["answerA", "answerB", "answerC", "answerD"];
                 let indexOfClickedAnswer = answerId.indexOf(clickedAnswer);
-                let question = quetionsDatabase[randomQuestionIndexes[turn]];
+                let questionPresentedToUser = quetionsDatabase[randomQuestionIndexes[turn]];
 
-                if(randomAnswersIndexes[indexOfClickedAnswer] == question.correctAnswerIndex){
+                if(randomAnswersIndexes[indexOfClickedAnswer] == questionPresentedToUser.correctAnswerIndex){
                     points += 10 + time;
+                    correctAnswersCounter++;
+                }else{
+                    addTolistOfIncorrectlyAnsweredQuestions();
                 }
             }
 
             function highlightAnswers(){
                 let answerId = ["answerA", "answerB", "answerC", "answerD"];
-                let question = quetionsDatabase[randomQuestionIndexes[turn]];
-                let correctIndex = randomAnswersIndexes.indexOf(question.correctAnswerIndex);
+                let questionPresentedToUser = quetionsDatabase[randomQuestionIndexes[turn]];
+                let correctIndex = randomAnswersIndexes.indexOf(questionPresentedToUser.correctAnswerIndex);
 
                 $(".answer").css("background-color", "red");
                 $("#" + answerId[correctIndex]).css("background-color", "green");
@@ -260,5 +282,6 @@
     <p id="answerC" class="answer"></p>
     <p id="answerD" class="answer"></p>
     <div id="timerBar"></div>
+    <dl id="listOfWrongAnsweredQuestions"></dl>
 </body>
 </html>
